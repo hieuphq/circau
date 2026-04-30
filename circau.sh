@@ -171,6 +171,7 @@ if [[ $# -gt 0 && "$1" != -* ]]; then
   SUBCOMMAND="$1"; shift
 fi
 
+POSITIONAL_ARGS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -c|--config)        require_arg "$1" "${2:-}"; CONFIG_PATH="$2";    shift 2 ;;
@@ -180,9 +181,24 @@ while [[ $# -gt 0 ]]; do
     -s|--status)        STATUS_ONLY=1; shift ;;
     -v|--verbose)       VERBOSE=1;     shift ;;
     -h|--help)          usage ;;
-    *) die "Unknown option: $1  (run 'circau -h' for help)" ;;
+    -*)
+      die "Unknown option: $1  (run 'circau -h' for help)"
+      ;;
+    *)
+      if [[ -n "$SUBCOMMAND" ]]; then
+        POSITIONAL_ARGS+=("$1")
+        shift
+      else
+        die "Unknown option: $1  (run 'circau -h' for help)"
+      fi
+      ;;
   esac
 done
+if [[ ${#POSITIONAL_ARGS[@]} -gt 0 ]]; then
+  set -- "${POSITIONAL_ARGS[@]}"
+else
+  set --
+fi
 
 # ─── Preflight ───────────────────────────────────────────────────────────────
 command -v jq >/dev/null 2>&1 \

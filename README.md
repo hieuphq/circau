@@ -12,8 +12,20 @@ Inspired by [lmquang/auth-rotate](https://github.com/lmquang/auth-rotate) — th
 ## Installation
 
 ```bash
-cp circau.sh /usr/local/bin/circau
-chmod +x /usr/local/bin/circau
+make install
+```
+
+By default this installs `circau` to `/usr/local/bin/circau`. To install somewhere
+else:
+
+```bash
+make install PREFIX="$HOME/.local"
+```
+
+Uninstall with:
+
+```bash
+make uninstall
 ```
 
 ## Getting Started
